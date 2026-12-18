@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f2ed">
+  <title>Cube Digitals — Partnerships & Services</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f4f2ed;
+      --card: #fffefa;
+      --ink: #22251f;
+      --muted: #77796f;
+      --line: #e7e4da;
+      --accent: #496450;
+      --accent-soft: #e9eee8;
+      --gold: #b48a45;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; padding: 40px 18px; background: var(--paper); color: var(--ink); font: 15px/1.6 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .sheet { width: min(100%, 920px); margin: 0 auto; padding: clamp(26px, 6vw, 64px); background: var(--card); border: 1px solid rgba(34,37,31,.06); border-radius: 20px; box-shadow: 0 18px 55px rgba(38,39,31,.07); }
+    .eyebrow, .label { color: var(--muted); font-size: 10px; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; }
+    header { padding-bottom: 30px; border-bottom: 1px solid var(--line); }
+    h1, h2, .account-count, .package-price { font-family: Georgia, "Times New Roman", serif; }
+    h1 { margin: 9px 0 12px; font-size: clamp(40px, 8vw, 66px); font-weight: 500; letter-spacing: -.055em; line-height: 1; }
+    .intro { max-width: 650px; margin: 0; color: #5d6059; font-size: 16px; }
+    .identity { display: flex; flex-wrap: wrap; gap: 7px 24px; margin-top: 22px; color: var(--muted); font-size: 13px; }
+    .identity strong { color: var(--ink); font-weight: 650; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; padding: 19px 0 4px; }
+    nav a { padding: 6px 11px; border: 1px solid var(--line); border-radius: 999px; color: #55594f; font-size: 11px; text-decoration: none; }
+    section { padding-top: 38px; }
+    .section-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px 20px; margin-bottom: 16px; }
+    h2 { margin: 0; font-size: 27px; font-weight: 500; letter-spacing: -.035em; }
+    .section-note { max-width: 470px; margin: 0; color: var(--muted); font-size: 13px; }
+    .accounts { display: grid; gap: 14px; }
+    .account { padding: 20px; border: 1px solid var(--line); border-radius: 14px; }
+    .account-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 15px; }
+    .account-name { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .account-name h3 { margin: 0; font-size: 19px; letter-spacing: -.025em; }
+    .followers { padding: 4px 9px; background: var(--accent-soft); border-radius: 999px; color: var(--accent); font-size: 11px; font-weight: 700; }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    .media-link { font-size: 12px; font-weight: 650; }
+    .rates { overflow: hidden; border: 1px solid var(--line); border-radius: 10px; }
+    .rate-head, .rate-row { display: grid; grid-template-columns: minmax(0, 1fr) 120px 110px; gap: 12px; align-items: center; padding: 10px 14px; }
+    .rate-head { background: var(--accent); color: white; font-size: 10px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+    .rate-row + .rate-row { border-top: 1px solid var(--line); }
+    .rate-row { font-size: 13px; }
+    .rate-row .sub { display: block; color: var(--muted); font-size: 11px; }
+    .rate-row .time { color: var(--muted); font-size: 12px; }
+    .rate-row .price { text-align: right; font-weight: 700; }
+    .shared-note { margin: 9px 0 0; color: var(--muted); font-size: 11px; }
+    .website-intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 16px; padding: 20px 22px; background: var(--accent-soft); border-radius: 14px; }
+    .website-intro h3 { margin: 0 0 3px; font-size: 18px; }
+    .website-intro p { margin: 0; color: #5d6059; font-size: 13px; }
+    .website-link { white-space: nowrap; font-size: 13px; font-weight: 700; }
+    .packages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .package { display: flex; flex-direction: column; padding: 19px; border: 1px solid var(--line); border-radius: 13px; }
+    .package.featured { border-color: #b7c6b8; box-shadow: inset 0 3px 0 var(--accent); }
+    .package-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .package h3 { margin: 0; font-size: 16px; }
+    .badge { color: var(--accent); font-size: 9px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+    .package-tagline { min-height: 40px; margin: 5px 0 10px; color: var(--muted); font-size: 12px; }
+    .package-price { margin: 0 0 2px; font-size: 34px; letter-spacing: -.04em; line-height: 1.1; }
+    .once { margin-bottom: 12px; color: var(--muted); font-size: 10px; }
+    .best-for { min-height: 36px; margin: 0 0 13px; color: #62655d; font-size: 11px; }
+    .package ul { display: grid; gap: 8px; margin: 0; padding: 13px 0 0; border-top: 1px solid var(--line); list-style: none; }
+    .package li { position: relative; padding-left: 17px; color: #55594f; font-size: 11px; line-height: 1.45; }
+    .package li::before { position: absolute; left: 0; color: var(--accent); content: "✓"; font-weight: 800; }
+    .services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .service { padding: 17px 18px; border: 1px solid var(--line); border-radius: 12px; }
+    .service h3 { margin: 0 0 4px; font-size: 14px; }
+    .service p { margin: 0; color: var(--muted); font-size: 12px; }
+    .custom-pricing { margin-top: 12px; padding: 13px 16px; background: #f5f3ef; border-radius: 10px; color: #5d6059; font-size: 12px; }
+    footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    footer a { color: var(--ink); text-decoration: none; }
+    @media (max-width: 700px) { .packages { grid-template-columns: 1fr; } .package-tagline, .best-for { min-height: unset; } }
+    @media (max-width: 520px) {
+      body { padding: 12px 8px; }
+      .sheet { border-radius: 14px; }
+      .rate-head, .rate-row { grid-template-columns: minmax(0, 1fr) 78px 66px; gap: 7px; padding: 10px; }
+      .rate-row { font-size: 11px; }
+      .rate-row .time { font-size: 10px; }
+      .rate-row .price { font-size: 12px; }
+      .services { grid-template-columns: 1fr; }
+    }
+    @media print { body { padding: 0; background: white; } .sheet { width: 100%; border: 0; border-radius: 0; box-shadow: none; } nav { display: none; } }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <header>
+      <div class="eyebrow">Creator network · Digital studio · Denver, Colorado</div>
+      <h1>Cube Digitals</h1>
+      <p class="intro">We help brands reach curious, tech-minded audiences through a network of creator pages, and build digital products and campaigns from the ground up.</p>
+      <div class="identity">
+        <span><strong>Founder</strong> Safdar Hussain</span>
+        <span><strong>Company</strong> Cube Digitals LLC</span>
+        <span><strong>Location</strong> Denver, Colorado, US</span>
+      </div>
+      <nav aria-label="Page sections"><a href="#accounts">Creator accounts</a><a href="#directory">cubesites.io</a><a href="#services">Our services</a></nav>
+    </header>
+
+    <section id="accounts" aria-labelledby="accounts-title">
+      <div class="section-top"><h2 id="accounts-title">Creator accounts</h2><p class="section-note">Choose the audience that best fits your campaign. Short videos are cross-posted.</p></div>
+      <div class="accounts">
+        <article class="account">
+          <div class="account-head"><div class="account-name"><h3>Cubesites</h3><span class="followers">340k+ audience</span></div><a class="media-link" href="https://beacons.ai/cubesites/mediakit">View media kit ↗</a></div>
+          <div class="rates" role="table" aria-label="Cubesites rates"><div class="rate-head" role="row"><span>Deliverable</span><span>Length</span><span style="text-align:right">USD</span></div>
+            <div class="rate-row" role="row"><span>1 short video<span class="sub">Cross-posted</span></span><span class="time">20–60 sec</span><span class="price">$500</span></div>
+            <div class="rate-row" role="row"><span>2 short videos<span class="sub">Cross-posted</span></span><span class="time">20–60 sec</span><span class="price">$800</span></div>
+            <div class="rate-row" role="row"><span>Carousel</span><span class="time">—</span><span class="price">$80</span></div>
+            <div class="rate-row" role="row"><span>Ad rights<span class="sub">Instagram, TikTok, YouTube, Facebook</span></span><span class="time">Per month</span><span class="price">$80</span></div>
+          </div>
+        </article>
+        <article class="account">
+          <div class="account-head"><div class="account-name"><h3>Bytes HQ</h3><span class="followers">128.9k audience</span></div><a class="media-link" href="https://beacons.ai/bytes.hq/mediakit">View media kit ↗</a></div>
+          <div class="rates" role="table" aria-label="Bytes HQ rates"><div class="rate-head" role="row"><span>Deliverable</span><span>Length</span><span style="text-align:right">USD</span></div>
+            <div class="rate-row" role="row"><span>1 short video<span class="sub">Cross-posted</span></span><span class="time">20–60 sec</span><span class="price">$300</span></div>
+            <div class="rate-row" role="row"><span>2 short videos<span class="sub">Cross-posted</span></span><span class="time">20–60 sec</span><span class="price">$500</span></div>
+            <div class="rate-row" role="row"><span>Carousel</span><span class="time">—</span><span class="price">$80</span></div>
+            <div class="rate-row" role="row"><span>Ad rights<span class="sub">Instagram, TikTok, YouTube, Facebook</span></span><span class="time">Per month</span><span class="price">$80</span></div>
+          </div>
+        </article>
+        <article class="account">
+          <div class="account-head"><div class="account-name"><h3>Cubeitips</h3><span class="followers">69.6k audience</span></div><a class="media-link" href="https://beacons.ai/cubeitips/mediakit">View media kit ↗</a></div>
+          <div class="rates" role="table" aria-label="Cubeitips rates"><div class="rate-head" role="row"><span>Deliverable</span><span>Length</span><span style="text-align:right">USD</span></div>
+            <div class="rate-row" role="row"><span>1 short video<span class="sub">Cross-posted</span></span><span class="time">20–60 sec</span><span class="price">$200</span></div>
+            <div class="rate-row" role="row"><span>2 short videos<span class="sub">Cross-posted</span></span><span class="time">20–60 sec</span><span class="price">$300</span></div>
+            <div class="rate-row" role="row"><span>Carousel</span><span class="time">—</span><span class="price">$80</span></div>
+            <div class="rate-row" role="row"><span>Ad rights<span class="sub">Instagram, TikTok, YouTube, Facebook</span></span><span class="time">Per month</span><span class="price">$80</span></div>
+          </div>
+        </article>
+      </div>
+      <p class="shared-note">Rates may vary depending on deliverables, campaign scope, and usage. Please confirm platforms and usage term for ad rights when booking.</p>
+    </section>
+
+    <section id="directory" aria-labelledby="directory-title">
+      <div class="section-top"><h2 id="directory-title">Get discovered on cubesites.io</h2></div>
+      <div class="website-intro"><div><h3>An AI tools directory for curious builders</h3><p>List your product and put it in front of people exploring useful AI tools.</p></div><a class="website-link" href="https://cubesites.io">Visit cubesites.io ↗</a></div>
+      <div class="packages">
+        <article class="package"><div class="package-top"><h3>Pro</h3></div><p class="package-tagline">A faster, fuller listing</p><p class="package-price">$19</p><span class="once">One-time</span><p class="best-for">For founders who want a faster, fuller listing.</p><ul>
+          <li>Review decision within 2 business days</li><li>Social links and up to 3 extra links</li><li>Listing stats: views and outbound clicks</li><li>Gallery: 2 screenshots and a YouTube video</li><li>Edit your live listing <span style="color:var(--muted)">(coming soon)</span></li>
+        </ul></article>
+        <article class="package featured"><div class="package-top"><h3>Growth</h3><span class="badge">Most popular</span></div><p class="package-tagline">Get seen while you launch</p><p class="package-price">$79</p><span class="once">One-time · $186 value · Save 58%</span><p class="best-for">For startups launching or growing.</p><ul>
+          <li>Everything in Pro</li><li>Homepage featured placement · 7 days</li><li>Category page feature · 14 days</li><li>Featured Trending spot · 7 days</li><li>Blue Verified badge</li><li>Featured-tool metrics dashboard</li>
+        </ul></article>
+        <article class="package"><div class="package-top"><h3>Premium</h3></div><p class="package-tagline">Maximum exposure</p><p class="package-price">$179</p><span class="once">One-time · $381 value · Save 53%</span><p class="best-for">For established brands seeking broader visibility.</p><ul>
+          <li>Everything in Pro, with a Gold Verified badge</li><li>Homepage featured placement · 14 days</li><li>Tool page sidebar · 14 days</li><li>Category page feature · 30 days</li><li>Featured Trending spot · 14 days</li><li>Top of the review queue</li><li>Metrics dashboard and monthly report</li><li>Priority support</li>
+        </ul></article>
+      </div>
+    </section>
+
+    <section id="services" aria-labelledby="services-title">
+      <div class="section-top"><h2 id="services-title">Digital services</h2><p class="section-note">From product development to creative execution, built around your goals.</p></div>
+      <div class="services">
+        <article class="service"><h3>Full-stack web development</h3><p>End-to-end websites and web applications, from planning through launch.</p></article>
+        <article class="service"><h3>Full-stack iOS app development</h3><p>iOS product development from app experience and interface to backend.</p></article>
+        <article class="service"><h3>Full-stack SEO</h3><p>Technical and content-focused SEO to improve discoverability and growth.</p></article>
+        <article class="service"><h3>3D animation for short-form video</h3><p>Attention-grabbing 3D animation designed for social-first video formats.</p></article>
+      </div>
+      <div class="custom-pricing"><strong>Custom project pricing:</strong> Rates are discussed based on scope, deliverables, timeline, and production requirements.</div>
+    </section>
+
+    <footer><span>Cube Digitals LLC · Denver, Colorado, US</span><a href="mailto:safdanraghish@gmail.com">safdanraghish@gmail.com</a></footer>
+  </main>
+</body>
+</html>
